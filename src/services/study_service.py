@@ -29,8 +29,12 @@ def record_answer(
     is_correct: bool,
     now: datetime,
     scheduler: Optional[ReviewScheduler] = None,
+    study_day: Optional[int] = None,
 ) -> Word:
-    """정답/오답을 학습 기록에 남기고, 단어의 다음 복습일을 갱신한다. (REQ-013, REQ-015, REQ-016)"""
+    """정답/오답을 학습 기록에 남기고, 단어의 다음 복습일을 갱신한다. (REQ-013, REQ-015, REQ-016)
+
+    study_day는 일차별 학습에서만 넘긴다. 일차 번호를 이력에 남긴다. (VOCA-FR-014)
+    """
     word = get_word(session, word_id)
     calculator = scheduler or create_default_scheduler()
     next_state = calculator.calculate(
@@ -47,6 +51,7 @@ def record_answer(
             is_correct=is_correct,
             studied_at=now,
             studied_on=today_local(now),
+            study_day=study_day,
         )
     )
     session.commit()

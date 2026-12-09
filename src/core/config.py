@@ -14,6 +14,11 @@ from typing import Dict, Iterable, Tuple
 REVIEW_INTERVAL_DAYS: Tuple[int, ...] = (1, 3, 7, 14, 30)
 WRONG_ANSWER_INTERVAL_DAYS: int = 1
 
+# 일차별 학습 (VOCA-FR-011, 013). 기본 수준은 고정값이다. 설정 화면은 도전 항목(VOCA-FR-061).
+DAILY_WORD_COUNT: int = 20  # 하루 학습량(단어 수)
+PREVIOUS_DAY_MIX_COUNT: int = 5  # 그날 암기에 섞을 전날 단어 수
+WRONG_MIX_COUNT: int = 5  # 그날 암기에 섞을 자주 틀린 단어 수
+
 DEFAULT_DB_PATH = os.path.join("data", "smart_voca.db")
 DB_PATH_ENV_NAME = "DB_PATH"  # 학교 서버 점검 규격(VOCA-SUB-035)에 맞춘 이름
 DEFAULT_ENV_FILE = ".env"

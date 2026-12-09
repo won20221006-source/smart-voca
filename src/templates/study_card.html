@@ -17,6 +17,7 @@
   <input type="hidden" name="ids" value="{{ queue|join(',') }}">
   <input type="hidden" name="correct" value="{{ correct }}">
   <input type="hidden" name="wrong" value="{{ wrong }}">
+  <input type="hidden" name="day" value="{{ day or '' }}">
   <button type="submit" name="result" value="correct">정답</button>
   <button type="submit" name="result" value="wrong">오답</button>
 </form>

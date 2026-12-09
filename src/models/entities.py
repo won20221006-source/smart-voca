@@ -67,6 +67,8 @@ class StudyRecord(Base):
     is_correct: Mapped[bool] = mapped_column(Boolean)
     studied_at: Mapped[datetime] = mapped_column(DateTime)
     studied_on: Mapped[date] = mapped_column(Date, index=True)
+    # 일차별 학습에서 푼 경우 그 일차 번호(1부터). 단어장 전체 학습이면 None. (VOCA-FR-014)
+    study_day: Mapped[Optional[int]] = mapped_column(nullable=True)
 
     word: Mapped[Word] = relationship(back_populates="records")
 

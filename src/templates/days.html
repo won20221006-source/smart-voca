@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}일차별 학습 · 스마트보카{% endblock %}
+{% block content %}
+<h1>{{ wordbook.name }} · 일차별 학습</h1>
+<p>하루 {{ per_day }}개씩 나눕니다. 일차를 고르면 그날 단어에 전날 단어 일부와 자주 틀린 단어가 섞여 나옵니다.</p>
+
+{% if days %}
+<table>
+  <tr><th>일차</th><th>단어 수</th><th>상태</th><th></th></tr>
+  {% for item in days %}
+  <tr>
+    <td>{{ item.day }}일차</td>
+    <td>{{ item.word_count }}개</td>
+    <td>{{ "완료" if item.done else "미완료" }}</td>
+    <td><a href="/wordbooks/{{ wordbook.id }}/days/{{ item.day }}">학습 시작</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>단어가 없습니다. 먼저 단어를 추가해 주세요.</p>
+{% endif %}
+<p><a href="/wordbooks/{{ wordbook.id }}">단어장으로 돌아가기</a></p>
+{% endblock %}

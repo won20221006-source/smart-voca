@@ -56,3 +56,20 @@ def init_db(engine: Engine) -> None:
     if engine.url.database and engine.url.database != ":memory:":
         Path(engine.url.database).parent.mkdir(parents=True, exist_ok=True)
     Base.metadata.create_all(engine)
+    _add_missing_columns(engine)
+
+
+# 기존 DB에 나중에 추가된 컬럼을 채운다. create_all은 기존 테이블을 바꾸지 않는다.
+# 형식: (테이블, 컬럼, 컬럼 정의)
+ADDED_COLUMNS = (
+    ("study_records", "study_day", "INTEGER"),  # VOCA-FR-014 일차 기록
+)
+
+
+def _add_missing_columns(engine: Engine) -> None:
+    """ADDED_COLUMNS에 있는데 테이블에 없는 컬럼만 ALTER TABLE로 추가한다."""
+    with engine.begin() as connection:
+        for table_name, column_name, column_type in ADDED_COLUMNS:
+            existing = {row[1] for row in connection.exec_driver_sql(f"PRAGMA table_info({table_name})")}
+            if existing and column_name not in existing:
+                connection.exec_driver_sql(f"ALTER TABLE {table_name} ADD COLUMN {column_name} {column_type}")
