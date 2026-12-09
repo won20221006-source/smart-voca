@@ -134,3 +134,17 @@
 - 환경변수 `DB_PATH`로 통일, README 구현 현황 갱신
 - 테스트 70개 통과 (unittest, pytest)
 - 미구현: VOCA-FR-011, 013 (일차별 학습 세트), 도전 기능 전부
+
+## 2026-12-09 — 일차별 학습·전날/오답 섞기 구현 (VOCA-FR-011, 013, 014)
+요청: 미구현 필수 기능 011·013을 알아서 구현.
+처리:
+- `src/core/daily_plan.py` 신규: 일차 수 계산, 일차별 단어 분할, 전날 5개·오답 5개 섞기(중복 제거, seed 주입 가능)
+- `src/services/daily_service.py` 신규: 일차 목록(단어 수·완료 여부), 일차 세션 구성, 틀린 단어 집계
+- `src/routes/daily.py` 신규: `GET /wordbooks/{id}/days`, `GET /wordbooks/{id}/days/{day}`
+- `src/models/entities.py`: `StudyRecord.study_day` 컬럼 추가 (014)
+- `src/models/database.py`: 기존 DB에 누락된 컬럼 자동 추가 (`ADDED_COLUMNS`)
+- `src/routes/study.py`, `src/templates/study_card.html`: 학습 주소와 답 폼에 일차 번호 전달
+- `src/core/config.py`: `DAILY_WORD_COUNT=20`, `PREVIOUS_DAY_MIX_COUNT=5`, `WRONG_MIX_COUNT=5`
+- 테스트 `tests/test_daily.py` 신규 (17건). 전체 87건 통과.
+- README 구현 현황 갱신.
+문서: 요구사항 명세·기능 분해도를 v1.1로 갱신 (REQ-029~032, F2.7·F3.6~3.8). v1.0은 docs/old/로 이동. 기획서 §5.1은 미갱신(별도 승인 대기).
